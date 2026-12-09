@@ -4,7 +4,7 @@
   "symbol": "QQQ",
   "execution": "next_session_open",
   "source_label": "Nasdaq-100 index",
-  "checked_at": "2026-12-09T05:04:08.905465+00:00",
+  "checked_at": "2026-12-09T12:00:12.499963+00:00",
   "expected_close": "2026-12-08",
   "fresh": true,
   "signal": {
