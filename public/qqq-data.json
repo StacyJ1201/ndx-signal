@@ -4,28 +4,28 @@
   "symbol": "QQQ",
   "execution": "next_session_open",
   "source_label": "Nasdaq-100 index",
-  "checked_at": "2026-12-17T06:39:13.055069+00:00",
-  "expected_close": "2026-12-16",
+  "checked_at": "2026-12-17T23:53:13.490110+00:00",
+  "expected_close": "2026-12-17",
   "fresh": true,
   "signal": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "target": false,
-    "volatility": 0.41474016764086796,
-    "shock": 1.7363998643475527,
-    "drawdown": -0.15922739132700225,
+    "volatility": 0.44438405968623834,
+    "shock": 1.8334059376784442,
+    "drawdown": -0.1222815213603563,
     "drawdown_pass": true,
     "raw_verdict": false,
     "confirmation_count": 2,
     "signal": "TLT",
     "changed_on": "2026-11-02",
-    "sessions_in_state": 32,
+    "sessions_in_state": 33,
     "pending": false,
     "execution_open": "2026-11-03T14:30:00+00:00",
-    "next_execution_open": "2026-12-17T14:30:00+00:00"
+    "next_execution_open": "2026-12-18T14:30:00+00:00"
   },
   "tqqq": {
-    "date": "2026-12-16",
-    "close": 45.45000076293945,
+    "date": "2026-12-17",
+    "close": 51.5099983215332,
     "splits": [
       {
         "date": "2011-02-25",
@@ -2895,16 +2895,6 @@
   ],
   "recent": [
     {
-      "date": "2026-12-07",
-      "target": false,
-      "volatility": 0.42481370202381447,
-      "shock": 1.7976851228649642,
-      "drawdown": -0.15277411940717323,
-      "drawdown_pass": true,
-      "raw_verdict": false,
-      "confirmation_count": 2
-    },
-    {
       "date": "2026-12-08",
       "target": false,
       "volatility": 0.406625953910774,
@@ -2972,13 +2962,23 @@
       "drawdown": -0.15922739132700225,
       "drawdown_pass": true,
       "raw_verdict": false,
+      "confirmation_count": 2
+    },
+    {
+      "date": "2026-12-17",
+      "target": false,
+      "volatility": 0.44438405968623834,
+      "shock": 1.8334059376784442,
+      "drawdown": -0.1222815213603563,
+      "drawdown_pass": true,
+      "raw_verdict": false,
       "confirmation_count": 2,
       "signal": "TLT",
       "changed_on": "2026-11-02",
-      "sessions_in_state": 32,
+      "sessions_in_state": 33,
       "pending": false,
       "execution_open": "2026-11-03T14:30:00+00:00",
-      "next_execution_open": "2026-12-17T14:30:00+00:00"
+      "next_execution_open": "2026-12-18T14:30:00+00:00"
     }
   ]
 }
