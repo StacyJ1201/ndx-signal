@@ -4,28 +4,28 @@
   "symbol": "QQQ",
   "execution": "next_session_open",
   "source_label": "Nasdaq-100 index",
-  "checked_at": "2026-12-16T11:56:37.187781+00:00",
-  "expected_close": "2026-12-15",
+  "checked_at": "2026-12-17T01:37:06.132457+00:00",
+  "expected_close": "2026-12-16",
   "fresh": true,
   "signal": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "target": false,
-    "volatility": 0.4072992366656088,
-    "shock": 1.7055420066818665,
-    "drawdown": -0.1760155281855571,
+    "volatility": 0.41474021973237707,
+    "shock": 1.7364000356516007,
+    "drawdown": -0.15922732877590184,
     "drawdown_pass": true,
     "raw_verdict": false,
     "confirmation_count": 2,
     "signal": "TLT",
     "changed_on": "2026-11-02",
-    "sessions_in_state": 31,
+    "sessions_in_state": 32,
     "pending": false,
     "execution_open": "2026-11-03T14:30:00+00:00",
-    "next_execution_open": "2026-12-16T14:30:00+00:00"
+    "next_execution_open": "2026-12-17T14:30:00+00:00"
   },
   "tqqq": {
-    "date": "2026-12-15",
-    "close": 42.94,
+    "date": "2026-12-16",
+    "close": 45.45,
     "splits": [
       {
         "date": "2011-02-25",
@@ -62,11 +62,6 @@
     ]
   },
   "calendar": [
-    {
-      "date": "2025-09-22",
-      "open": "2025-09-22T13:30:00+00:00",
-      "close": "2025-09-22T20:00:00+00:00"
-    },
     {
       "date": "2025-09-23",
       "open": "2025-09-23T13:30:00+00:00",
@@ -2891,19 +2886,14 @@
       "date": "2027-12-21",
       "open": "2027-12-21T14:30:00+00:00",
       "close": "2027-12-21T21:00:00+00:00"
+    },
+    {
+      "date": "2027-12-22",
+      "open": "2027-12-22T14:30:00+00:00",
+      "close": "2027-12-22T21:00:00+00:00"
     }
   ],
   "recent": [
-    {
-      "date": "2026-12-04",
-      "target": false,
-      "volatility": 0.42338772168646555,
-      "shock": 1.7960548565569885,
-      "drawdown": -0.13864382584047252,
-      "drawdown_pass": true,
-      "raw_verdict": false,
-      "confirmation_count": 2
-    },
     {
       "date": "2026-12-07",
       "target": false,
@@ -2967,18 +2957,28 @@
     {
       "date": "2026-12-15",
       "target": false,
-      "volatility": 0.4072992366656088,
-      "shock": 1.7055420066818665,
-      "drawdown": -0.1760155281855571,
+      "volatility": 0.4072992253542383,
+      "shock": 1.705541974399326,
+      "drawdown": -0.17601548114712962,
+      "drawdown_pass": true,
+      "raw_verdict": false,
+      "confirmation_count": 2
+    },
+    {
+      "date": "2026-12-16",
+      "target": false,
+      "volatility": 0.41474021973237707,
+      "shock": 1.7364000356516007,
+      "drawdown": -0.15922732877590184,
       "drawdown_pass": true,
       "raw_verdict": false,
       "confirmation_count": 2,
       "signal": "TLT",
       "changed_on": "2026-11-02",
-      "sessions_in_state": 31,
+      "sessions_in_state": 32,
       "pending": false,
       "execution_open": "2026-11-03T14:30:00+00:00",
-      "next_execution_open": "2026-12-16T14:30:00+00:00"
+      "next_execution_open": "2026-12-17T14:30:00+00:00"
     }
   ]
 }
