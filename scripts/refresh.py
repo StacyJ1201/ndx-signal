@@ -74,7 +74,7 @@ def read_yahoo(now, completed, symbol='^NDX', events=False):
     return rows
 
 
-def compute(rows):
+def compute(rows, shock_limit=1.10):
     closes = [value for _, value in rows]
     returns = [closes[i] / closes[i - 1] - 1 for i in range(1, len(closes))]
     if len(returns) < 251:
@@ -96,7 +96,7 @@ def compute(rows):
             protection = False
         elif drawdown > -.10:
             protection = True
-        checks = [volatility < .35, ratio is not None and ratio < 1.10, protection]
+        checks = [volatility < .35, ratio is not None and ratio < shock_limit, protection]
         verdict = all(checks)
         streak = min(streak + 1, 2) if previous == verdict else 1
         previous = verdict
@@ -129,9 +129,13 @@ def publish(now=None):
     if tqqq[-1][0] != observed:
         raise ValueError('TQQQ and index closes are not aligned')
     signal, history = compute(rows)
-    next_session = calendar.next_session(signal['changed_on'])
-    signal['execution_open'] = calendar.session_open(next_session).isoformat()
-    signal['next_execution_open'] = calendar.session_open(calendar.next_session(observed)).isoformat()
+    signal_115, _ = compute(rows, shock_limit=1.15)
+    for snapshot in (signal, signal_115):
+        next_session = calendar.next_session(snapshot['changed_on'])
+        snapshot['execution_open'] = calendar.session_open(next_session).isoformat()
+        snapshot['next_execution_open'] = calendar.session_open(calendar.next_session(observed)).isoformat()
+    signal_115['shock_limit'] = 1.15
+    signal_115['signal'] = 'TQQQ' if signal_115['target'] else 'SGOV'
     destination = ROOT / 'public/qqq-data.json'
     if destination.exists():
         prior = json.loads(destination.read_text())
@@ -142,7 +146,7 @@ def publish(now=None):
     payload = dict(schema=5, source='Yahoo Finance', symbol='QQQ', execution='next_session_open',
                    source_label='Nasdaq-100 index', checked_at=now.isoformat(),
                    expected_close=completed, fresh=observed == completed,
-                   signal=signal, tqqq=dict(date=observed, close=tqqq[-1][1], splits=splits),
+                   signal=signal, perry_1_15=signal_115, tqqq=dict(date=observed, close=tqqq[-1][1], splits=splits),
                    calendar=[dict(date=day.date().isoformat(), open=row['open'].isoformat(), close=row['close'].isoformat())
                              for day, row in schedule.iterrows()],
                    recent=history[-8:])

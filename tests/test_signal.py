@@ -49,6 +49,20 @@ class SignalTests(unittest.TestCase):
         _, history = compute(self.rows(closes))
         self.assertEqual([row['drawdown_pass'] for row in history[-3:]], [False, False, True])
 
+    def test_115_relaxes_only_the_shock_threshold(self):
+        closes = [100.]
+        for i in range(269):
+            magnitude = 0.005 if i < 250 else 0.0057
+            closes.append(closes[-1] * (1 + magnitude * (-1 if i % 2 else 1)))
+        old, _ = compute(self.rows(closes))
+        new, _ = compute(self.rows(closes), shock_limit=1.15)
+        self.assertGreaterEqual(new['shock'], 1.10)
+        self.assertLess(new['shock'], 1.15)
+        self.assertFalse(old['raw_verdict'])
+        self.assertTrue(new['raw_verdict'])
+        self.assertEqual(old['drawdown'], new['drawdown'])
+        self.assertEqual(old['volatility'], new['volatility'])
+
     def test_flat_history_fails_closed(self):
         signal, _ = compute(self.rows([100.] * 270))
         self.assertEqual(signal['signal'], 'TLT')
