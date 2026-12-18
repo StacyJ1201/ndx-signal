@@ -74,11 +74,11 @@ def read_yahoo(now, completed, symbol='^NDX', events=False):
     return rows
 
 
-def compute(rows, shock_limit=1.10):
+def compute(rows, shock_limit=1.10, slow_window=250):
     closes = [value for _, value in rows]
     returns = [closes[i] / closes[i - 1] - 1 for i in range(1, len(closes))]
-    if len(returns) < 251:
-        raise ValueError('Need at least 252 daily closes for two confirmed observations')
+    if len(returns) < slow_window + 1:
+        raise ValueError(f'Need at least {slow_window + 2} daily closes for two confirmed observations')
     protection = True
     previous = None
     streak = 0
@@ -86,9 +86,9 @@ def compute(rows, shock_limit=1.10):
     changed = None
     changed_index = None
     history = []
-    for i in range(250, len(closes)):
+    for i in range(slow_window, len(closes)):
         fast = stdev(returns[i - 20:i])
-        slow = stdev(returns[i - 250:i])
+        slow = stdev(returns[i - slow_window:i])
         volatility = fast * math.sqrt(252)
         ratio = fast / slow if slow > 1e-12 else None
         drawdown = closes[i] / max(closes[i - 249:i + 1]) - 1
@@ -130,12 +130,14 @@ def publish(now=None):
         raise ValueError('TQQQ and index closes are not aligned')
     signal, history = compute(rows)
     signal_115, _ = compute(rows, shock_limit=1.15)
-    for snapshot in (signal, signal_115):
+    signal_280, _ = compute(rows, shock_limit=1.15, slow_window=280)
+    for snapshot in (signal, signal_115, signal_280):
         next_session = calendar.next_session(snapshot['changed_on'])
         snapshot['execution_open'] = calendar.session_open(next_session).isoformat()
         snapshot['next_execution_open'] = calendar.session_open(calendar.next_session(observed)).isoformat()
     signal_115['shock_limit'] = 1.15
     signal_115['signal'] = 'TQQQ' if signal_115['target'] else 'SGOV'
+    signal_280.update(shock_limit=1.15, slow_window=280, signal='TQQQ' if signal_280['target'] else 'SGOV')
     destination = ROOT / 'public/qqq-data.json'
     if destination.exists():
         prior = json.loads(destination.read_text())
@@ -146,7 +148,7 @@ def publish(now=None):
     payload = dict(schema=5, source='Yahoo Finance', symbol='QQQ', execution='next_session_open',
                    source_label='Nasdaq-100 index', checked_at=now.isoformat(),
                    expected_close=completed, fresh=observed == completed,
-                   signal=signal, perry_1_15=signal_115, tqqq=dict(date=observed, close=tqqq[-1][1], splits=splits),
+                   signal=signal, perry_1_15=signal_115, perry_1_15_280=signal_280, tqqq=dict(date=observed, close=tqqq[-1][1], splits=splits),
                    calendar=[dict(date=day.date().isoformat(), open=row['open'].isoformat(), close=row['close'].isoformat())
                              for day, row in schedule.iterrows()],
                    recent=history[-8:])

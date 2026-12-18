@@ -63,6 +63,17 @@ class SignalTests(unittest.TestCase):
         self.assertEqual(old['drawdown'], new['drawdown'])
         self.assertEqual(old['volatility'], new['volatility'])
 
+    def test_280_changes_only_slow_volatility(self):
+        closes = [100.]
+        for i in range(310):
+            magnitude = .015 if i < 30 else .005
+            closes.append(closes[-1] * (1 + magnitude * (-1 if i % 2 else 1)))
+        short, _ = compute(self.rows(closes), shock_limit=1.15)
+        long, _ = compute(self.rows(closes), shock_limit=1.15, slow_window=280)
+        self.assertNotEqual(short['shock'], long['shock'])
+        self.assertEqual(short['volatility'], long['volatility'])
+        self.assertEqual(short['drawdown'], long['drawdown'])
+
     def test_flat_history_fails_closed(self):
         signal, _ = compute(self.rows([100.] * 270))
         self.assertEqual(signal['signal'], 'TLT')

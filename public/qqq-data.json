@@ -2997,5 +2997,23 @@
       "execution_open": "2026-11-03T14:30:00+00:00",
       "next_execution_open": "2026-12-18T14:30:00+00:00"
     }
-  ]
+  ],
+  "perry_1_15_280": {
+    "date": "2026-12-17",
+    "target": false,
+    "volatility": 0.4443837729741303,
+    "shock": 1.8743673181045986,
+    "drawdown": -0.12228170901365731,
+    "drawdown_pass": true,
+    "raw_verdict": false,
+    "confirmation_count": 2,
+    "signal": "SGOV",
+    "changed_on": "2026-11-05",
+    "sessions_in_state": 30,
+    "pending": false,
+    "shock_limit": 1.15,
+    "slow_window": 280,
+    "execution_open": "2026-11-06T14:30:00+00:00",
+    "next_execution_open": "2026-12-18T14:30:00+00:00"
+  }
 }
