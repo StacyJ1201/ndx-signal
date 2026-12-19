@@ -4,15 +4,15 @@
   "symbol": "QQQ",
   "execution": "next_session_open",
   "source_label": "Nasdaq-100 index",
-  "checked_at": "2026-12-18T23:54:12.497206+00:00",
+  "checked_at": "2026-12-19T05:44:50.028252+00:00",
   "expected_close": "2026-12-18",
   "fresh": true,
   "signal": {
     "date": "2026-12-18",
     "target": false,
-    "volatility": 0.4385168250109277,
-    "shock": 1.808225766419832,
-    "drawdown": -0.10881558303036187,
+    "volatility": 0.4385167979205048,
+    "shock": 1.8082256876473706,
+    "drawdown": -0.10881564558146217,
     "drawdown_pass": true,
     "raw_verdict": false,
     "confirmation_count": 2,
@@ -26,9 +26,9 @@
   "perry_1_15": {
     "date": "2026-12-18",
     "target": false,
-    "volatility": 0.4385168250109277,
-    "shock": 1.808225766419832,
-    "drawdown": -0.10881558303036187,
+    "volatility": 0.4385167979205048,
+    "shock": 1.8082256876473706,
+    "drawdown": -0.10881564558146217,
     "drawdown_pass": true,
     "raw_verdict": false,
     "confirmation_count": 2,
@@ -43,9 +43,9 @@
   "perry_1_15_280": {
     "date": "2026-12-18",
     "target": false,
-    "volatility": 0.4385168250109277,
-    "shock": 1.851987059476687,
-    "drawdown": -0.10881558303036187,
+    "volatility": 0.4385167979205048,
+    "shock": 1.851986976677042,
+    "drawdown": -0.10881564558146217,
     "drawdown_pass": true,
     "raw_verdict": false,
     "confirmation_count": 2,
@@ -97,11 +97,6 @@
     ]
   },
   "calendar": [
-    {
-      "date": "2025-09-24",
-      "open": "2025-09-24T13:30:00+00:00",
-      "close": "2025-09-24T20:00:00+00:00"
-    },
     {
       "date": "2025-09-25",
       "open": "2025-09-25T13:30:00+00:00",
@@ -3002,9 +2997,9 @@
     {
       "date": "2026-12-18",
       "target": false,
-      "volatility": 0.4385168250109277,
-      "shock": 1.808225766419832,
-      "drawdown": -0.10881558303036187,
+      "volatility": 0.4385167979205048,
+      "shock": 1.8082256876473706,
+      "drawdown": -0.10881564558146217,
       "drawdown_pass": true,
       "raw_verdict": false,
       "confirmation_count": 2,
