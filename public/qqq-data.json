@@ -4,63 +4,63 @@
   "symbol": "QQQ",
   "execution": "next_session_open",
   "source_label": "Nasdaq-100 index",
-  "checked_at": "2026-12-22T07:03:43.660429+00:00",
-  "expected_close": "2026-12-21",
+  "checked_at": "2026-12-23T00:45:43.350765+00:00",
+  "expected_close": "2026-12-22",
   "fresh": true,
   "signal": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "target": false,
-    "volatility": 0.3794934971800367,
-    "shock": 1.565008362530518,
-    "drawdown": -0.10653665879169161,
+    "volatility": 0.30309797341314904,
+    "shock": 1.2481624757859724,
+    "drawdown": -0.11837558045075447,
     "drawdown_pass": true,
     "raw_verdict": false,
     "confirmation_count": 2,
     "signal": "TLT",
     "changed_on": "2026-11-02",
-    "sessions_in_state": 35,
+    "sessions_in_state": 36,
     "pending": false,
     "execution_open": "2026-11-03T14:30:00+00:00",
-    "next_execution_open": "2026-12-22T14:30:00+00:00"
+    "next_execution_open": "2026-12-23T14:30:00+00:00"
   },
   "perry_1_15": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "target": false,
-    "volatility": 0.3794934971800367,
-    "shock": 1.565008362530518,
-    "drawdown": -0.10653665879169161,
+    "volatility": 0.30309797341314904,
+    "shock": 1.2481624757859724,
+    "drawdown": -0.11837558045075447,
     "drawdown_pass": true,
     "raw_verdict": false,
     "confirmation_count": 2,
     "signal": "SGOV",
     "changed_on": "2026-11-06",
-    "sessions_in_state": 31,
+    "sessions_in_state": 32,
     "pending": false,
     "execution_open": "2026-11-09T14:30:00+00:00",
-    "next_execution_open": "2026-12-22T14:30:00+00:00",
+    "next_execution_open": "2026-12-23T14:30:00+00:00",
     "shock_limit": 1.15
   },
   "perry_1_15_280": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "target": false,
-    "volatility": 0.3794934971800367,
-    "shock": 1.6027973877606507,
-    "drawdown": -0.10653665879169161,
+    "volatility": 0.30309797341314904,
+    "shock": 1.2830273316299838,
+    "drawdown": -0.11837558045075447,
     "drawdown_pass": true,
     "raw_verdict": false,
     "confirmation_count": 2,
     "signal": "SGOV",
     "changed_on": "2026-11-05",
-    "sessions_in_state": 32,
+    "sessions_in_state": 33,
     "pending": false,
     "execution_open": "2026-11-06T14:30:00+00:00",
-    "next_execution_open": "2026-12-22T14:30:00+00:00",
+    "next_execution_open": "2026-12-23T14:30:00+00:00",
     "shock_limit": 1.15,
     "slow_window": 280
   },
   "tqqq": {
-    "date": "2026-12-21",
-    "close": 54.189998626708984,
+    "date": "2026-12-22",
+    "close": 52.08000183105469,
     "splits": [
       {
         "date": "2011-02-25",
@@ -2916,19 +2916,14 @@
       "date": "2027-12-27",
       "open": "2027-12-27T14:30:00+00:00",
       "close": "2027-12-27T21:00:00+00:00"
+    },
+    {
+      "date": "2027-12-28",
+      "open": "2027-12-28T14:30:00+00:00",
+      "close": "2027-12-28T21:00:00+00:00"
     }
   ],
   "recent": [
-    {
-      "date": "2026-12-10",
-      "target": false,
-      "volatility": 0.4110833185686506,
-      "shock": 1.7217682563970762,
-      "drawdown": -0.16795645993048447,
-      "drawdown_pass": true,
-      "raw_verdict": false,
-      "confirmation_count": 2
-    },
     {
       "date": "2026-12-11",
       "target": false,
@@ -2997,13 +2992,23 @@
       "drawdown": -0.10653665879169161,
       "drawdown_pass": true,
       "raw_verdict": false,
+      "confirmation_count": 2
+    },
+    {
+      "date": "2026-12-22",
+      "target": false,
+      "volatility": 0.30309797341314904,
+      "shock": 1.2481624757859724,
+      "drawdown": -0.11837558045075447,
+      "drawdown_pass": true,
+      "raw_verdict": false,
       "confirmation_count": 2,
       "signal": "TLT",
       "changed_on": "2026-11-02",
-      "sessions_in_state": 35,
+      "sessions_in_state": 36,
       "pending": false,
       "execution_open": "2026-11-03T14:30:00+00:00",
-      "next_execution_open": "2026-12-22T14:30:00+00:00"
+      "next_execution_open": "2026-12-23T14:30:00+00:00"
     }
   ]
 }
